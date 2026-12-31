@@ -1,0 +1,226 @@
+project: lan-gpib-bridge
+date: 2026-12-28
+currency: USD
+labels: local
+notes: >-
+  U1 (RP2350A) and U2 (W5500) are here only for bom.csv. The person already has their symbols and footprints.
+  Do NOT fetch or place them. Plain `kp fetch` would fetch them, so always name the parts:
+  `kp fetch U10 U11 U12 U13 U14 U15`. `kp place` skips U1 and U2 by itself.
+  PoE module, RJ45 and GPIB connector are not in this list, the person adds them.
+  Label the RP2350A pins GPIO0 to GPIO15 with the same net names to connect them to U10, U11 and U12.
+  GPIB (U10, U11) and RS232 (U12) share GPIO0 to GPIO6: populate one or the other, never both.
+power:
+  GND: ground
+  +3V3: supply
+  +5V: supply
+  +5V_POE: supply
+  VBUS: supply
+parts:
+  - ref: U1
+    mpn: RP2350A
+    manufacturer: Raspberry Pi
+    lcsc: C42411118
+    description: Microcontroller, dual core, 150 MHz
+    package: QFN-60-EP(7x7)
+    price: 1.33
+    stock: 6925
+    place: no
+    notes: BOM only, do not fetch or place.
+  - ref: U2
+    mpn: W5500
+    manufacturer: WIZnet
+    lcsc: C32843
+    description: SPI Ethernet controller with hardware TCP/IP
+    package: LQFP-48(7x7)
+    price: 2.73
+    stock: 17122
+    place: no
+    notes: BOM only, do not fetch or place.
+  - ref: U10
+    mpn: SN74CB3T3245PWR
+    manufacturer: Texas Instruments
+    lcsc: C15298
+    description: 8-bit FET bus switch, 5 V tolerant, 3.3 V supply
+    package: TSSOP-20
+    price: 1.90
+    stock: 1999
+    datasheet: https://www.ti.com/lit/gpn/sn74cb3t3245
+    notes: >-
+      GPIB build only (DNP on RS232 builds). Replaces the SN7516xB transceivers. A side = RP2350A,
+      B side = GPIB connector. Disconnects the bus when the box is off. The RP2350A drives the bus
+      itself, so this is for one instrument plugged on directly, not a full 15-device bus.
+    nets:
+      '1': NC
+      '20': +3V3
+      '10': GND
+      '19': GND               # /OE low = always on while powered
+      A1: GPIO0
+      B1: GPIB_DIO1
+      A2: GPIO1
+      B2: GPIB_DIO2
+      A3: GPIO2
+      B3: GPIB_DIO3
+      A4: GPIO3
+      B4: GPIB_DIO4
+      A5: GPIO4
+      B5: GPIB_DIO5
+      A6: GPIO5
+      B6: GPIB_DIO6
+      A7: GPIO6
+      B7: GPIB_DIO7
+      A8: GPIO7
+      B8: GPIB_DIO8
+    support:
+      - {type: C, value: 100n, package: '0402', pin: '20', net: GND, why: decoupling}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO0], why: DIO1 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO1], why: DIO2 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO2], why: DIO3 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO3], why: DIO4 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO4], why: DIO5 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO5], why: DIO6 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO6], why: DIO7 idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO7], why: DIO8 idles high}
+  - ref: U11
+    mpn: SN74CB3T3245PWR
+    manufacturer: Texas Instruments
+    lcsc: C15298
+    description: 8-bit FET bus switch, 5 V tolerant, 3.3 V supply
+    package: TSSOP-20
+    price: 1.90
+    stock: 1999
+    datasheet: https://www.ti.com/lit/gpn/sn74cb3t3245
+    notes: >-
+      GPIB build only (DNP on RS232 builds). Replaces the SN7516xB transceivers. A side = RP2350A,
+      B side = GPIB connector. Disconnects the bus when the box is off. The RP2350A drives the bus
+      itself, so this is for one instrument plugged on directly, not a full 15-device bus.
+    nets:
+      '1': NC
+      '20': +3V3
+      '10': GND
+      '19': GND               # /OE low = always on while powered
+      A1: GPIO8
+      B1: GPIB_EOI
+      A2: GPIO9
+      B2: GPIB_DAV
+      A3: GPIO10
+      B3: GPIB_NRFD
+      A4: GPIO11
+      B4: GPIB_NDAC
+      A5: GPIO12
+      B5: GPIB_IFC
+      A6: GPIO13
+      B6: GPIB_SRQ
+      A7: GPIO14
+      B7: GPIB_ATN
+      A8: GPIO15
+      B8: GPIB_REN
+    support:
+      - {type: C, value: 100n, package: '0402', pin: '20', net: GND, why: decoupling}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO8], why: EOI idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO9], why: DAV idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO10], why: NRFD idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO11], why: NDAC idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO12], why: IFC idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO13], why: SRQ idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO14], why: ATN idles high}
+      - {type: R, value: 4.7k, package: '0402', nets: [+3V3, GPIO15], why: REN idles high}
+  - ref: U12
+    mpn: MAX3243EIPWR
+    manufacturer: Texas Instruments
+    lcsc: C468237
+    description: RS-232 transceiver, 3 drivers, 5 receivers, 15 kV ESD
+    package: TSSOP-28
+    price: 1.67
+    stock: 96
+    datasheet: https://www.ti.com/lit/gpn/MAX3243E
+    notes: RS232 build only (DNP on GPIB builds). Shares GPIO0 to GPIO6 with U10. Not isolated.
+    nets:
+      VCC: +3V3
+      GND: GND
+      FORCEON: +3V3           # auto-powerdown disabled
+      '22': +3V3              # /FORCEOFF, transceiver always on
+      DIN1: GPIO0             # TXD
+      ROUT1: GPIO1            # RXD
+      ROUT2: GPIO2            # CTS
+      DIN2: GPIO3             # RTS
+      DIN3: GPIO4             # DTR
+      ROUT3: GPIO5            # DSR
+      ROUT4: GPIO6            # DCD
+      DOUT1: RS232_TXD
+      RIN1: RS232_RXD
+      RIN2: RS232_CTS
+      DOUT2: RS232_RTS
+      DOUT3: RS232_DTR
+      RIN3: RS232_DSR
+      RIN4: RS232_DCD
+      RIN5: NC
+      ROUT5: NC
+      '20': NC                # ROUT2B
+      '21': NC                # /INVALID
+    support:
+      - {type: C, value: 100n, package: '0402', pins: ['28', '24'], why: charge pump C1}
+      - {type: C, value: 100n, package: '0402', pins: ['1', '2'], why: charge pump C2}
+      - {type: C, value: 100n, package: '0402', pin: '27', net: GND, why: V+ reservoir}
+      - {type: C, value: 100n, package: '0402', pin: '3', net: GND, why: V- reservoir}
+      - {type: C, value: 100n, package: '0402', pin: '26', net: GND, why: decoupling}
+      - {type: C, value: 1u, package: '0603', pin: '26', net: GND, why: needed for the rated ESD protection}
+  - ref: U13
+    mpn: TPS2116DRLR
+    manufacturer: Texas Instruments
+    lcsc: C3235557
+    description: 2.5 A power mux, PoE 5 V has priority over USB 5 V
+    package: SOT-583
+    price: 0.38
+    stock: 21227
+    datasheet: https://www.ti.com/lit/gpn/tps2116
+    notes: Switches to USB when the PoE 5 V falls below about 4.3 V (3.96 to 4.64 V).
+    nets:
+      VIN1: +5V_POE
+      MODE: +5V_POE           # priority mode
+      VIN2: VBUS
+      VOUT: +5V
+      GND: GND
+      PR1: POE_SENSE
+      ST: NC
+    support:
+      - {type: R, value: 33k, package: '0402', nets: [+5V_POE, POE_SENSE], why: upper divider}
+      - {type: R, value: 10k, package: '0402', nets: [POE_SENSE, GND], why: lower divider}
+      - {type: C, value: 1u, package: '0603', pin: VIN1, net: GND, why: PoE input}
+      - {type: C, value: 1u, package: '0603', pin: VIN2, net: GND, why: USB input}
+      - {type: C, value: 10u, package: '0805', nets: [+5V, GND], why: holds 5 V during switchover}
+      - {type: C, value: 10u, package: '0805', nets: [+5V, GND], why: holds 5 V during switchover}
+      - {type: R, value: 47R_DNP, package: '2512', nets: [+5V_POE, GND], why: 'optional PoE minimum load, 0.1 A, 0.53 W'}
+  - ref: U14
+    mpn: AP2114H-3.3TRG1
+    manufacturer: Diodes Incorporated
+    lcsc: C150716
+    description: 1 A LDO, 5 V to 3.3 V
+    package: SOT-223
+    price: 0.26
+    stock: 10310
+    notes: >-
+      The AP2114HA has a different pin order, do not swap them. Check the SOT-223 pin order against the
+      datasheet when fetching. Give the tab a good copper area.
+    nets:
+      VIN: +5V
+      VOUT: +3V3
+      GND: GND
+    support:
+      - {type: C, value: 4.7u, package: '0805', nets: [+5V, GND], why: input}
+      - {type: C, value: 4.7u, package: '0805', nets: [+3V3, GND], why: 'output, stability'}
+  - ref: U15
+    mpn: USBLC6-2SC6
+    manufacturer: STMicroelectronics
+    lcsc: C7519
+    description: USB ESD protection
+    package: SOT-23-6
+    price: 0.17
+    stock: 40745
+    notes: Place next to the USB-C connector. The 27 ohm USB series resistors belong to the RP2350A.
+    nets:
+      '1': USB_DP
+      '6': USB_DP
+      '3': USB_DM
+      '4': USB_DM
+      '5': VBUS
+      '2': GND

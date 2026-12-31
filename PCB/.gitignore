@@ -1,0 +1,9 @@
+# KiCad and kicad-parts working files
+.kicad-parts/
+*-backups/
+_autosave-*
+~*.lck
+*.kicad_prl
+fp-info-cache
+# datasheets: copyrighted PDFs, links are in the symbols. Delete the next line to commit them.
+libs/datasheets/

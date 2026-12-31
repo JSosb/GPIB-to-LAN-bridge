@@ -1,0 +1,16 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Qty,MPN,Manufacturer,Unit price USD,Description,Datasheet
+RP2350A,U1,QFN-60-EP(7x7),C42411118,1,RP2350A,Raspberry Pi,1.33,"Microcontroller, dual core, 150 MHz",
+W5500,U2,LQFP-48(7x7),C32843,1,W5500,WIZnet,2.73,SPI Ethernet controller with hardware TCP/IP,
+SN74CB3T3245PWR,"U10,U11",TSSOP-20_L6.5-W4.4-P0.65-LS6.4-BL,C15298,2,SN74CB3T3245PWR,Texas Instruments,1.90,"8-bit FET bus switch, 5 V tolerant, 3.3 V supply",https://www.ti.com/lit/gpn/sn74cb3t3245
+100n,"C24,C25,C26,C27,C28,C29,C30",C_0402_1005Metric,,7,,,,decoupling,
+4.7k,"R6,R7,R8,R9,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21",R_0402_1005Metric,,16,,,,DIO1 idles high,
+MAX3243EIPWR,U12,TSSOP-28_L9.7-W4.4-P0.65-LS6.4-BL,C468237,1,MAX3243EIPWR,Texas Instruments,1.67,"RS-232 transceiver, 3 drivers, 5 receivers, 15 kV ESD",https://www.ti.com/lit/gpn/MAX3243E
+1u,"C31,C32,C33",C_0603_1608Metric,,3,,,,needed for the rated ESD protection,
+TPS2116DRLR,U13,SOT-583-8_L2.1-W1.6-P0.50-LS1.6-BL,C3235557,1,TPS2116DRLR,Texas Instruments,0.38,"2.5 A power mux, PoE 5 V has priority over USB 5 V",https://www.ti.com/lit/gpn/tps2116
+33k,R22,R_0402_1005Metric,,1,,,,upper divider,
+10k,R23,R_0402_1005Metric,,1,,,,lower divider,
+10u,"C34,C35",C_0805_2012Metric,,2,,,,holds 5 V during switchover,
+47R_DNP,R24,R_2512_6332Metric,,1,,,,"optional PoE minimum load, 0.1 A, 0.53 W",
+AP2114H-3.3TRG1,U14,SOT-223_L6.7-W3.5-P2.30-BR,C150716,1,AP2114H-3.3TRG1,Diodes Incorporated,0.26,"1 A LDO, 5 V to 3.3 V",
+4.7u,"C36,C37",C_0805_2012Metric,,2,,,,input,
+USBLC6-2SC6,U15,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,C7519,1,USBLC6-2SC6,STMicroelectronics,0.17,USB ESD protection,

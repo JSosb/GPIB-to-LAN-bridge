@@ -1,0 +1,5 @@
+source: "Figure 2, page 2 (pin configuration; the Figure 47 application circuit is for the EN-equipped SOIC/PSOP variant, not this 4-pin H package)"
+left:   [3]
+right:  [2, 4]
+bottom: [1]
+types: {power_in: [1, 3], power_out: [2, 4]}
